@@ -46,7 +46,9 @@ public class ControladorPato : MonoBehaviour
     [Header("Textura cambio")]
     public Texture texturaMaxSalto;
     public Texture texturaNormal;
+    public Texture texturaFlash;
     private Renderer modeloRenderer;
+    private Coroutine rutinaFlash;
 
     private bool MaxSalto = false;
 
@@ -65,6 +67,7 @@ public class ControladorPato : MonoBehaviour
         escalaOriginal = transform.localScale; //Guardo la escala original
         animatorSaltar = efectoSaltar.GetComponent<Animator>();
         modeloRenderer = this.GetComponent<Renderer>();
+
 
     }
 
@@ -212,8 +215,16 @@ public class ControladorPato : MonoBehaviour
 
         saltoActual++;
 
+        //Activo la rutina flash
+        if(saltoActual == 2)
+        {
+            rutinaFlash = StartCoroutine(RutinaFlash());
+        }
+
+        //Cambio la textura al llegar al maximo de saltos
         if(saltoActual>= MaxSaltos)
         {
+            StopCoroutine(rutinaFlash);
             modeloRenderer.material.mainTexture = texturaMaxSalto;
             MaxSalto = true;
         }
@@ -271,6 +282,17 @@ public class ControladorPato : MonoBehaviour
         }
 
         transform.localScale = escalaOriginal;
+    }
+
+    private IEnumerator RutinaFlash()
+    {
+        modeloRenderer.material.mainTexture = texturaFlash;
+        yield return new WaitForSeconds(0.2f);
+        modeloRenderer.material.mainTexture = texturaNormal;
+        yield return new WaitForSeconds(0.2f);
+        modeloRenderer.material.mainTexture = texturaFlash;
+        yield return new WaitForSeconds(0.2f);
+        modeloRenderer.material.mainTexture = texturaNormal;
     }
 }
 
