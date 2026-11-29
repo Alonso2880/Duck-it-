@@ -43,6 +43,13 @@ public class ControladorPato : MonoBehaviour
     public GameObject efectoSaltar;
     private Animator animatorSaltar;
 
+    [Header("Textura cambio")]
+    public Texture texturaMaxSalto;
+    public Texture texturaNormal;
+    private Renderer modeloRenderer;
+
+    private bool MaxSalto = false;
+
     // Evita saltos mientras se mantiene pulsado
     // el dedo o la tecla al comenzar la partida.
     public bool entradaBloqueada = true;
@@ -57,6 +64,7 @@ public class ControladorPato : MonoBehaviour
         ultimaPosicionX = transform.position.x;
         escalaOriginal = transform.localScale; //Guardo la escala original
         animatorSaltar = efectoSaltar.GetComponent<Animator>();
+        modeloRenderer = this.GetComponent<Renderer>();
 
     }
 
@@ -120,6 +128,12 @@ public class ControladorPato : MonoBehaviour
         if (IsGrounded)
         {
             saltoActual = 0;
+            if (MaxSalto)
+            {
+                modeloRenderer.material.mainTexture = texturaNormal;
+                MaxSalto = false;
+            }
+                
         }
     }
 
@@ -197,6 +211,12 @@ public class ControladorPato : MonoBehaviour
             return;
 
         saltoActual++;
+
+        if(saltoActual>= MaxSaltos)
+        {
+            modeloRenderer.material.mainTexture = texturaMaxSalto;
+            MaxSalto = true;
+        }
 
         //Efecto saltar
         animatorSaltar.SetTrigger("Salto");

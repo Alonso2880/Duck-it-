@@ -276,6 +276,10 @@ MonoBehaviour:
   boostAct: 0
   audioChocarte: {fileID: 1259045751}
   audioCaerte: {fileID: 2084011046}
+  texturaNormal: {fileID: 0}
+  texturaX2: {fileID: 0}
+  texturaInvencible: {fileID: 0}
+  texturaSlowMotion: {fileID: 0}
 --- !u!114 &12347343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327,6 +331,8 @@ MonoBehaviour:
   tiempoMaximoAtascado: 0.1
   audioJump: {fileID: 1089982823}
   efectoSaltar: {fileID: 130492439}
+  texturaMaxSalto: {fileID: 0}
+  texturaNormal: {fileID: 0}
   entradaBloqueada: 1
 --- !u!54 &12347345
 Rigidbody:
@@ -2553,6 +2559,8 @@ MonoBehaviour:
   tiempoMaximoAtascado: 0.1
   audioJump: {fileID: 0}
   efectoSaltar: {fileID: 0}
+  texturaMaxSalto: {fileID: 0}
+  texturaNormal: {fileID: 0}
   entradaBloqueada: 1
 --- !u!65 &160451347
 BoxCollider:
@@ -2691,6 +2699,10 @@ MonoBehaviour:
   boostAct: 0
   audioChocarte: {fileID: 0}
   audioCaerte: {fileID: 0}
+  texturaNormal: {fileID: 0}
+  texturaX2: {fileID: 0}
+  texturaInvencible: {fileID: 0}
+  texturaSlowMotion: {fileID: 0}
 --- !u!1 &162380759
 GameObject:
   m_ObjectHideFlags: 0
@@ -14024,6 +14036,10 @@ MonoBehaviour:
   boostAct: 0
   audioChocarte: {fileID: 1259045751}
   audioCaerte: {fileID: 2084011046}
+  texturaNormal: {fileID: 2800000, guid: c7e0072396495464a9ee43c7f84eedac, type: 3}
+  texturaX2: {fileID: 2800000, guid: d91d3480121f29a4da6af19b9bd49572, type: 3}
+  texturaInvencible: {fileID: 2800000, guid: 3136516000fb5b741b4e2d95e43398ac, type: 3}
+  texturaSlowMotion: {fileID: 2800000, guid: a22cd795a37625a46965679caa642ae2, type: 3}
 --- !u!114 &1028102969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14075,6 +14091,8 @@ MonoBehaviour:
   tiempoMaximoAtascado: 0.1
   audioJump: {fileID: 1089982823}
   efectoSaltar: {fileID: 130492439}
+  texturaMaxSalto: {fileID: 2800000, guid: 1fe216f7d19c0394797fa7c313d97812, type: 3}
+  texturaNormal: {fileID: 2800000, guid: c7e0072396495464a9ee43c7f84eedac, type: 3}
   entradaBloqueada: 1
 --- !u!54 &1028102971
 Rigidbody:
@@ -19622,7 +19640,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a694cd947f01e145aba01cdb5d8f1f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapaInfinito
-  player: {fileID: 0}
+  player: {fileID: 1028102967}
   mapaInicial: {fileID: 140903393}
   mapA: {fileID: 4728020799255710813, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
   mapB: {fileID: 4728020799255710813, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}

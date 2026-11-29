@@ -24,11 +24,19 @@ public class Detectar : MonoBehaviour
     [Header("Audio")]
     public AudioSource audioChocarte, audioCaerte;
 
+    [Header("Texturas")]
+    public Texture texturaNormal;
+    public Texture texturaX2;
+    public Texture texturaInvencible;
+    public Texture texturaSlowMotion;
+    private Renderer modeloRenderer;
+
     void Start()
     {
         if (jugador != null)
         {
             posicionAnterior = jugador.position;
+            modeloRenderer = this.GetComponent<Renderer>();
         }
     }
 
@@ -95,6 +103,7 @@ public class Detectar : MonoBehaviour
         if(other.gameObject.tag == "Boost1")
         {
             boostAct = 1;
+            modeloRenderer.material.mainTexture = texturaX2;
             MissionManager.Instance?.NotifyBoosterCollected();
             StartCoroutine(ActivarAnimaciones(other.gameObject));
             StartCoroutine(boostTiempo());
@@ -103,6 +112,7 @@ public class Detectar : MonoBehaviour
         if (other.gameObject.tag == "Boost2")
         {
             boostAct = 2;
+            modeloRenderer.material.mainTexture = texturaInvencible;
             MissionManager.Instance?.NotifyBoosterCollected();
             StartCoroutine(ActivarAnimaciones(other.gameObject));
             StartCoroutine(boostTiempo());
@@ -113,6 +123,7 @@ public class Detectar : MonoBehaviour
             MissionManager.Instance?.NotifyBoosterCollected();
 
             boostAct = 3;
+            modeloRenderer.material.mainTexture = texturaSlowMotion;
             ControladorPato controlador = GetComponent<ControladorPato>();
 
             controlador.ActivarBoostLento();
@@ -161,8 +172,10 @@ public class Detectar : MonoBehaviour
 
     IEnumerator boostTiempo()
     {
+
         yield return new WaitForSeconds(3f);
         boostAct = 0;
+        modeloRenderer.material.mainTexture = texturaNormal;
         yield return null;
     }
 
