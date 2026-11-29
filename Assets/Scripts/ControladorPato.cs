@@ -21,7 +21,7 @@ public class ControladorPato : MonoBehaviour
     public float FuerzaSalto = 5f;
     private int MaxSaltos = 3;
     public int saltoActual = 0;
-    public float escalaSalto = 0.51f;
+    public float escalaSalto;
     private Vector3 escalaOriginal;
 
     [Header("Control de distancia del salto")]
@@ -222,7 +222,7 @@ public class ControladorPato : MonoBehaviour
         float duracion = 0.1f;
         float tiempo = 0f;
 
-        Vector3 escalaReducida = Vector3.one * 0.51f;
+        Vector3 escalaReducida = Vector3.one * escalaSalto;
 
         // Reducir escala gradualmente
         while (tiempo < duracion)

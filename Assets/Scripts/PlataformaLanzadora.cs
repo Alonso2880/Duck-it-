@@ -12,6 +12,7 @@ public class PlataformaLanzadora : MonoBehaviour
     [Header("Referencias")]
     public Transform puntoLanzamiento;
     public GameObject prefabProyectil;
+    public GameObject particulas;
 
     [Header("Configuración")]
     public ModoLanzamiento modo = ModoLanzamiento.HaciaArriba;
@@ -38,6 +39,8 @@ public class PlataformaLanzadora : MonoBehaviour
         }
 
         rb.useGravity = true;
+
+        StartCoroutine(ActivarAnimaciones(particulas));
 
         // Modo de lanzamiento hacia arriba.
         if (modo == ModoLanzamiento.HaciaArriba)
@@ -99,5 +102,22 @@ public class PlataformaLanzadora : MonoBehaviour
             LanzarProyectil();
             yield return new WaitForSeconds(3f);
         }
+    }
+
+    private IEnumerator ActivarAnimaciones (GameObject other)
+    {
+        Animator animatorPart = other.GetComponent<Animator>(); //Animator
+
+        other.SetActive(true);
+
+        Vector3 escalaOrginal = other.transform.localScale;
+
+        animatorPart.SetBool("Lanzado", true);
+
+        yield return new WaitForSeconds(1f);
+
+        //Restaurar escala objeto
+        animatorPart.SetBool("Lanzado", false);
+        other.SetActive(false);
     }
 }

@@ -39,6 +39,7 @@ public class RankingUIManager : MonoBehaviour
     public TMP_Text deathPlayerNameText;
     public TMP_Text deathPlayerScoreText;
 
+
     private void OnEnable()
     {
         if (rankingManager != null)
@@ -152,4 +153,5 @@ public class RankingUIManager : MonoBehaviour
         }
     }
 }
+
 
