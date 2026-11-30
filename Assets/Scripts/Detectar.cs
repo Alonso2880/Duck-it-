@@ -31,6 +31,8 @@ public class Detectar : MonoBehaviour
     public Texture texturaSlowMotion;
     private Renderer modeloRenderer;
 
+
+    private float distanciaAcumulada;
     void Start()
     {
         if (jugador != null)
@@ -59,7 +61,9 @@ public class Detectar : MonoBehaviour
         if (boostAct != 1)
         {
             desplazamiento.y = 0f;
-            dm.distancia += desplazamiento.magnitude;
+
+            distanciaAcumulada += desplazamiento.magnitude;
+            dm.distancia = (int)distanciaAcumulada;
 
             posicionAnterior = jugador.position;
             dm.ActualizarDistancia();
@@ -67,7 +71,10 @@ public class Detectar : MonoBehaviour
         else
         {
             desplazamiento.y = 0f;
-            dm.distancia += desplazamiento.magnitude * 2;
+
+            distanciaAcumulada += (desplazamiento.magnitude * 2f);
+            dm.distancia = (int)distanciaAcumulada;
+
             posicionAnterior = jugador.position;
             dm.ActualizarDistancia();
         }
@@ -162,7 +169,7 @@ public class Detectar : MonoBehaviour
     {
         DistanciaMonedas dm = DM.GetComponent<DistanciaMonedas>();
 
-        dm.distancia = 0f;
+        dm.distancia = 0;
         posicionAnterior = jugador.position;
 
         dm.ActualizarDistancia();

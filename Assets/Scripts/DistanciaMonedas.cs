@@ -6,11 +6,11 @@ public class DistanciaMonedas : MonoBehaviour
 {
     [Header("Metricas")]
     public int monedas;
-    public float distancia;
+    public int distancia;
 
     public int MonedasTotalPartida = 0;
 
-    [HideInInspector] public float recordDistancia = 0;
+    [HideInInspector] public int recordDistancia = 0;
 
     [Header("Textos Monedas")]
     [SerializeField] private TMP_Text textoMonedasMainMenu;
@@ -45,7 +45,7 @@ public class DistanciaMonedas : MonoBehaviour
     public void ActualizarDistancia()
     {
         if (textoDistancia != null)
-            textoDistancia.text = distancia.ToString("F1");
+            textoDistancia.text = distancia.ToString();
     }
 
     public void ActualizarNombre()
