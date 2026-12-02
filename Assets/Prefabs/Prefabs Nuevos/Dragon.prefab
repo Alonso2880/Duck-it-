@@ -214,6 +214,7 @@ GameObject:
   - component: {fileID: 1638220359026994652}
   - component: {fileID: 7664309690866057240}
   - component: {fileID: 858418349243521372}
+  - component: {fileID: 8810555318000263593}
   m_Layer: 0
   m_Name: CabezaDragon
   m_TagString: Obstaculo
@@ -293,3 +294,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8810555318000263593
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8126509995046666485}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.02, y: 0.024297887, z: 0.0134501625}
+  m_Center: {x: 0.010000086, y: -0.0077672945, z: 0.003340207}

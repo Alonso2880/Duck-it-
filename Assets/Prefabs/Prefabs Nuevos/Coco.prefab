@@ -124,6 +124,7 @@ GameObject:
   - component: {fileID: 2883251352072718128}
   - component: {fileID: 8135620467935932645}
   - component: {fileID: 2371394355166887344}
+  - component: {fileID: 2080408995583312576}
   m_Layer: 0
   m_Name: CabezaCoco
   m_TagString: Obstaculo
@@ -203,6 +204,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2080408995583312576
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7260162926431595268}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.02, y: 0.023808671, z: 0.01246786}
+  m_Center: {x: 8.701794e-26, y: -0.009286108, z: 0.0021266819}
 --- !u!1 &7381128198662117334
 GameObject:
   m_ObjectHideFlags: 0

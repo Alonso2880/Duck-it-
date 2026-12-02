@@ -83,6 +83,8 @@ public class Detectar : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+
+        Debug.Log("Tag: "+other.gameObject.tag);
         //Si colisiona con una moneda
         if (other.gameObject.tag == "Coin")
         {
@@ -161,6 +163,17 @@ public class Detectar : MonoBehaviour
         if(other.gameObject.tag == "CheckPoint")
         {
             check.RegistrarCheckPoint(other.gameObject);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Obstaculo" && boostAct != 2)
+        {
+            audioChocarte.Play();
+            Muerte muerte = GetComponent<Muerte>();
+            control.entradaBloqueada = true;
+            muerte.Death();
         }
     }
 
