@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: coins_booster_5
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: coins_booster_5
-  description: Collect 5 coins while under the effects of an active power-up
+  description: Collect 5 coins  under the effects of a power-up
   missionType: 13
   targetValue: 5
   rewardCoins: 3

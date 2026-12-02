@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: distance_500
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: distance_500
-  description: Surpass 500 cumulative meters by playing multiple rounds
+  description: 'Surpass 500 total meters '
   missionType: 1
   targetValue: 500
   rewardCoins: 1

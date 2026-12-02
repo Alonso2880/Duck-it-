@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: jumps_medium_15
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: jumps_medium_15
-  description: Perform 15 medium-height jumps in a single match
+  description: 'Jump 15 medium-height jumps in a single game
+
+'
   missionType: 6
   targetValue: 15
   rewardCoins: 2
