@@ -25,7 +25,7 @@ public class RankingUIManager : MonoBehaviour
     public TMP_Text playerNameText;
     public TMP_Text playerScoreText;
 
-    [Header("RANKING POPUP DE MUERTE")]
+    [Header("RANKING POPUP DE MUERTE - TOP 3")]
     public TMP_Text deathFirstNameText;
     public TMP_Text deathFirstScoreText;
 
@@ -35,9 +35,19 @@ public class RankingUIManager : MonoBehaviour
     public TMP_Text deathThirdNameText;
     public TMP_Text deathThirdScoreText;
 
-    public TMP_Text deathPlayerPositionText;
-    public TMP_Text deathPlayerNameText;
-    public TMP_Text deathPlayerScoreText;
+    [Header("RANKING POPUP DE MUERTE - OTROS 3 JUGADORES")]
+
+    public TMP_Text deathFourthPositionText;
+    public TMP_Text deathFourthNameText;
+    public TMP_Text deathFourthScoreText;
+
+    public TMP_Text deathFifthPositionText;
+    public TMP_Text deathFifthNameText;
+    public TMP_Text deathFifthScoreText;
+
+    public TMP_Text deathSixthPositionText;
+    public TMP_Text deathSixthNameText;
+    public TMP_Text deathSixthScoreText;
 
 
     private void OnEnable()
@@ -54,7 +64,8 @@ public class RankingUIManager : MonoBehaviour
 
     public void UpdateRanking()
     {
-        rankingManager.LoadRanking(DisplayRanking);
+        if (rankingManager != null)
+            rankingManager.LoadRanking(DisplayRanking);
     }
 
     private void DisplayRanking(List<RankingManager.RankingEntry> ranking)
@@ -65,29 +76,25 @@ public class RankingUIManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("Ranking recibido: " + ranking.Count + " jugadores.");
-        Debug.Log("Jugador actual: " + rankingManager.CurrentPlayerName);
+        //Debug.Log("Ranking recibido: " + ranking.Count + " jugadores.");
+        //Debug.Log("Jugador actual: " + rankingManager.CurrentPlayerName);
 
-        // PRIMER PUESTO
+        // =====================================
+        // RANKING PRINCIPAL - TOP 3
+        // =====================================
+
         SetPlayerData(ranking, 0, firstNameText, firstScoreText);
-
-        // SEGUNDO PUESTO
         SetPlayerData(ranking, 1, secondNameText, secondScoreText);
-
-        // TERCER PUESTO
         SetPlayerData(ranking, 2, thirdNameText, thirdScoreText);
 
+
+        // =====================================
         // BUSCAR JUGADOR ACTUAL
+        // =====================================
+
         string currentName = rankingManager.CurrentPlayerName;
 
         int playerIndex = -1;
-
-        // RANKING POPUP DE MUERTE
-        SetPlayerData(ranking, 0, deathFirstNameText, deathFirstScoreText);
-
-        SetPlayerData(ranking, 1, deathSecondNameText, deathSecondScoreText);
-
-        SetPlayerData(ranking, 2, deathThirdNameText, deathThirdScoreText);
 
         if (!string.IsNullOrWhiteSpace(currentName))
         {
@@ -101,24 +108,87 @@ public class RankingUIManager : MonoBehaviour
             );
         }
 
-        Debug.Log("Índice del jugador: " + playerIndex);
+        //Debug.Log("Índice del jugador: " + playerIndex);
 
+
+        // =====================================
+        // RANKING POPUP DE MUERTE - TOP 3
+        // =====================================
+
+        SetPlayerData(ranking, 0, deathFirstNameText, deathFirstScoreText);
+        SetPlayerData(ranking, 1, deathSecondNameText, deathSecondScoreText);
+        SetPlayerData(ranking, 2, deathThirdNameText, deathThirdScoreText);
+
+
+        // =====================================
+        // CALCULAR LOS 3 PUESTOS ADICIONALES
+        // =====================================
+
+        int extraStartIndex;
+
+        if (playerIndex >= 4)
+        {
+            // Jugador en puesto 5 o inferior:
+            // Mostrar uno por encima, el jugador y uno por debajo.
+
+            extraStartIndex = playerIndex - 1;
+        }
+        else
+        {
+            // Jugador en puesto 1, 2, 3 o 4:
+            // Mostrar los puestos 4, 5 y 6.
+
+            extraStartIndex = 3;
+        }
+
+
+        // =====================================
+        // MOSTRAR LOS 3 PUESTOS ADICIONALES
+        // =====================================
+
+        SetDeathPlayerData(
+            ranking,
+            extraStartIndex,
+            deathFourthPositionText,
+            deathFourthNameText,
+            deathFourthScoreText
+        );
+
+        SetDeathPlayerData(
+            ranking,
+            extraStartIndex + 1,
+            deathFifthPositionText,
+            deathFifthNameText,
+            deathFifthScoreText
+        );
+
+        SetDeathPlayerData(
+            ranking,
+            extraStartIndex + 2,
+            deathSixthPositionText,
+            deathSixthNameText,
+            deathSixthScoreText
+        );
+
+
+        // =====================================
         // MOSTRAR DATOS DEL JUGADOR ACTUAL
+        // =====================================
+
         if (playerIndex != -1)
         {
             var player = ranking[playerIndex];
 
-            playerPositionText.text = (playerIndex + 1) + "º";
+            string position = (playerIndex + 1) + "º";
+            string score = player.score.ToString("0.##");
+
+            playerPositionText.text = position;
             playerNameText.text = player.name;
-            playerScoreText.text = player.score.ToString("0.##");
+            playerScoreText.text = score;
 
-            deathPlayerPositionText.text = (playerIndex + 1) + "º";
-            deathPlayerNameText.text = player.name;
-            deathPlayerScoreText.text = player.score.ToString("0.##");
+            playerPositionTextMainMenu.text = position;
 
-            playerPositionTextMainMenu.text = (playerIndex + 1) + "º";
-
-            Debug.Log("Jugador mostrado: " + player.name);
+            //Debug.Log("Jugador mostrado: " + player.name);
         }
         else
         {
@@ -126,14 +196,14 @@ public class RankingUIManager : MonoBehaviour
             playerNameText.text = currentName;
             playerScoreText.text = "0";
 
-            deathPlayerPositionText.text = "-";
-            deathPlayerNameText.text = currentName;
-            deathPlayerScoreText.text = "0";
-
             playerPositionTextMainMenu.text = "-";
-
         }
     }
+
+
+    // =====================================
+    // MOSTRAR JUGADOR - RANKING NORMAL
+    // =====================================
 
     private void SetPlayerData(
         List<RankingManager.RankingEntry> ranking,
@@ -141,17 +211,60 @@ public class RankingUIManager : MonoBehaviour
         TMP_Text nameText,
         TMP_Text scoreText)
     {
-        if (index < ranking.Count && ranking[index] != null)
+        if (index >= 0 && index < ranking.Count && ranking[index] != null)
         {
-            nameText.text = ranking[index].name;
-            scoreText.text = ranking[index].score.ToString("0.##");
+            if (nameText != null)
+                nameText.text = ranking[index].name;
+
+            if (scoreText != null)
+                scoreText.text = ranking[index].score.ToString("0.##");
         }
         else
         {
-            nameText.text = "---";
-            scoreText.text = "0";
+            if (nameText != null)
+                nameText.text = "---";
+
+            if (scoreText != null)
+                scoreText.text = "0";
+        }
+    }
+
+
+    // =====================================
+    // MOSTRAR JUGADOR - POPUP DE MUERTE
+    // =====================================
+
+    private void SetDeathPlayerData(
+        List<RankingManager.RankingEntry> ranking,
+        int index,
+        TMP_Text positionText,
+        TMP_Text nameText,
+        TMP_Text scoreText)
+    {
+        if (index >= 0 && index < ranking.Count && ranking[index] != null)
+        {
+            if (positionText != null)
+                positionText.text = (index + 1) + "º";
+
+            if (nameText != null)
+                nameText.text = ranking[index].name;
+
+            if (scoreText != null)
+                scoreText.text = ranking[index].score.ToString("0.##");
+        }
+        else
+        {
+            if (positionText != null)
+                positionText.text = "---";
+
+            if (nameText != null)
+                nameText.text = "---";
+
+            if (scoreText != null)
+                scoreText.text = "0";
         }
     }
 }
+
 
 

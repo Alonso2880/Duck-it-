@@ -69,6 +69,13 @@ public class CanvasMuerte : MonoBehaviour
         Detectar detectar = pato.GetComponent<Detectar>();
         ControladorPato cont = pato.GetComponent<ControladorPato>();
 
+        /* textoDistancia.text = dm.distancia.ToString("F1") + " m";
+         if (dm.distancia > dm.recordDistancia)
+         {
+             dm.recordDistancia = dm.distancia;
+             textoRecordDistancia.text = dm.recordDistancia.ToString("F1");
+         }*/
+
         //Efectos pato
         Splash.SetActive(false);
         Animator animatorSplash = Splash.GetComponent<Animator>();
@@ -76,7 +83,6 @@ public class CanvasMuerte : MonoBehaviour
 
         control.entradaBloqueada = false;
         detectar.ResetearDistancia();
-        transicionPaneles.CerrarRankingGameover();
         CanvMuerte.gameObject.SetActive(false); //Apago el canvas
         CanvasMuerteRecord.SetActive(false);
         canvasMuerteNormal.SetActive(false);
@@ -119,7 +125,6 @@ public class CanvasMuerte : MonoBehaviour
             textoRecordDistancia.text = dm.recordDistancia.ToString("F1");
         }
 
-        transicionPaneles.CerrarRankingGameover();
         CanvasMuerteRecord.SetActive(false);
         canvasMuerteNormal.SetActive(false);
         BarraLateral.SetActive(true);
@@ -161,7 +166,6 @@ public class CanvasMuerte : MonoBehaviour
         control.entradaBloqueada = true;
 
         //Ocultar canvas muerte
-        transicionPaneles.CerrarRankingGameover();
         CanvMuerte.gameObject.SetActive(false);
         canvasMuerteAnuncio.SetActive(false);
         canvasMuerteAnuncioPrimero.SetActive(true);

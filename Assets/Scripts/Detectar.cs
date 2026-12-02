@@ -169,7 +169,11 @@ public class Detectar : MonoBehaviour
     {
         DistanciaMonedas dm = DM.GetComponent<DistanciaMonedas>();
 
+        // Reiniciamos tanto la distancia visible como la acumulada.
+        distanciaAcumulada = 0f;
         dm.distancia = 0;
+
+        // Actualizamos la posición de referencia.
         posicionAnterior = jugador.position;
 
         dm.ActualizarDistancia();

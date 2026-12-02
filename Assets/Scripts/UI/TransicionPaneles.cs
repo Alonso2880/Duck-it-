@@ -63,8 +63,6 @@ public class TransicionPaneles : MonoBehaviour
     private bool preparado;
     private bool enTransicion;
 
-    private CanvasGroup grupoPopupRankingGameover;
-
     [Header("Escala de los pop-ups")]
     [SerializeField, Range(0.1f, 1f)]
     private float escalaInicialPopup = 0.75f;
@@ -117,7 +115,7 @@ public class TransicionPaneles : MonoBehaviour
         grupoPopupPerfil = PrepararPopup(popupPerfil);
         grupoPopupRanking = PrepararPopup(popupRanking);
         grupoPopupAjustes = PrepararPopup(popupAjustes);
-        grupoPopupRankingGameover = PrepararPopup(popupRankingGameover);
+      
 
         indicePanelActual = INDICE_MENU_PRINCIPAL;
 
@@ -470,12 +468,6 @@ public class TransicionPaneles : MonoBehaviour
     // ABRIR POP-UPS
     // =========================================================
 
-    public void AbrirRankingGameover()
-    {
-        audioClick.Play();
-        MostrarPopup(popupRankingGameover, grupoPopupRankingGameover);
-    }
-
     private void MostrarPopup(GameObject popup, CanvasGroup grupo)
     {
         if (popup == null || grupo == null)
@@ -534,12 +526,7 @@ public class TransicionPaneles : MonoBehaviour
     // =========================================================
     // CERRAR POP-UPS
     // =========================================================
-
-    public void CerrarRankingGameover()
-    {
-        audioClick.Play();
-        OcultarPopup(popupRankingGameover, grupoPopupRankingGameover);
-    }
+    
     private void OcultarPopup(GameObject popup, CanvasGroup grupo)
     {
         if (popup == null || grupo == null)
