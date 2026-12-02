@@ -13183,6 +13183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83a3ca9c942a5f44d8353ecdf9c34a90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RankingUIManager
+  mejorPosText: {fileID: 1966545997}
   rankingManager: {fileID: 964282612}
   firstNameText: {fileID: 762215424}
   firstScoreText: {fileID: 145073403}
@@ -20266,8 +20267,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapaInfinito
   player: {fileID: 1028102967}
   mapaInicial: {fileID: 140903393}
-  mapA: {fileID: 4728020799255710813, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
-  mapB: {fileID: 4728020799255710813, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
+  mapA: {fileID: 2630525317243746559, guid: 0c84d4a68a304d24f932bfe8896e50e5, type: 3}
+  mapB: {fileID: 2630525317243746559, guid: 0c84d4a68a304d24f932bfe8896e50e5, type: 3}
   mapaFase2: {fileID: 8372761318568074985, guid: 822e3e5243ab3944684cbfca2843ccf4, type: 3}
   mapaFase3: {fileID: 4813524197058901958, guid: 9d2926dec36d1964db2fe478997ceaff, type: 3}
   dist: {fileID: 1712035291}

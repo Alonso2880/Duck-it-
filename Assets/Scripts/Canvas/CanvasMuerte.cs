@@ -100,6 +100,7 @@ public class CanvasMuerte : MonoBehaviour
         audioJuego.Stop();
         audioMenu.Play();
 
+        Detectar detectar = pato.GetComponent<Detectar>();
         DistanciaMonedas dm = DM.GetComponent<DistanciaMonedas>();
         ControladorPato cont = pato.GetComponent<ControladorPato>();
 
@@ -110,6 +111,7 @@ public class CanvasMuerte : MonoBehaviour
 
         pato.transform.position = Spawn.transform.position;
         cont.saltoActual = 0;
+        detectar.ResetearDistancia();
 
         mapin.ReiniciarMapa();
 

@@ -4,6 +4,9 @@ using System.Collections.Generic;
 
 public class RankingUIManager : MonoBehaviour
 {
+    public int MejorPos { get; private set; } = -1;
+    public TMP_Text mejorPosText;
+
     [Header("Ranking Manager")]
     public RankingManager rankingManager;
 
@@ -107,6 +110,23 @@ public class RankingUIManager : MonoBehaviour
                 )
             );
         }
+
+        // =====================================
+        // CALCULAR MEJOR POSICIÓN DEL JUGADOR
+        // =====================================
+
+        if (playerIndex != -1)
+        {
+            MejorPos = playerIndex + 1;
+            mejorPosText.text = MejorPos + "º";
+        }
+        else
+        {
+            MejorPos = -1;
+            mejorPosText.text = "-";
+        }
+
+        Debug.Log("Mejor posición del jugador: " + MejorPos);
 
         //Debug.Log("Índice del jugador: " + playerIndex);
 
