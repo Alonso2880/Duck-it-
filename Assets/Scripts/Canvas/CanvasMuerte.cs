@@ -89,6 +89,7 @@ public class CanvasMuerte : MonoBehaviour
 
         cont.ReiniciarVelocidad();
         cont.saltoActual = 0;
+        cont.VolverATexturaNormal();
         mapin.ReiniciarMapa();
         StartCoroutine(CountDown(cont));
     }
@@ -111,6 +112,7 @@ public class CanvasMuerte : MonoBehaviour
 
         pato.transform.position = Spawn.transform.position;
         cont.saltoActual = 0;
+        cont.VolverATexturaNormal();
         detectar.ResetearDistancia();
 
         mapin.ReiniciarMapa();
@@ -179,6 +181,7 @@ public class CanvasMuerte : MonoBehaviour
         Splash.SetActive(false);
         Animator animatorSplash = Splash.GetComponent<Animator>();
         animatorSplash.SetBool("Death", false);
+        cont.VolverATexturaNormal();
 
         Time.timeScale = 1f;
         StartCoroutine(CountDown(cont));

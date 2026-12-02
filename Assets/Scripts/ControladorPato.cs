@@ -294,5 +294,11 @@ public class ControladorPato : MonoBehaviour
         yield return new WaitForSeconds(0.2f);
         modeloRenderer.material.mainTexture = texturaNormal;
     }
+
+
+    public void VolverATexturaNormal()
+    {
+        modeloRenderer.material.mainTexture = texturaNormal;
+    }
 }
 
