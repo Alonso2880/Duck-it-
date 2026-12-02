@@ -36,6 +36,7 @@ public class CanvasMuerte : MonoBehaviour
 
     [Header("Temporizador anuncio")]
     public Image circuloCountdown;
+    public Image circuloCountdown2;
 
     [Header("CountDown")]
     public GameObject uno;
@@ -284,6 +285,34 @@ public class CanvasMuerte : MonoBehaviour
         canvasMuerteAnuncio.SetActive(false);
         canvasMuerteAnuncioPrimero.SetActive(true);
         CanvMuerte.SetActive(true);
+
+        countdown = null;
+    }
+
+    public IEnumerator CountdownAnuncio2()
+    {
+        float duracion = 20f;
+        float tiempoTranscurrido = 0f;
+
+        // El círculo empieza lleno
+        circuloCountdown.fillAmount = 1f;
+
+        while (tiempoTranscurrido < duracion)
+        {
+            tiempoTranscurrido += Time.unscaledDeltaTime;
+
+            // Reducimos progresivamente el círculo
+            circuloCountdown.fillAmount =
+                1f - (tiempoTranscurrido / duracion);
+
+            yield return null;
+        }
+
+        circuloCountdown.fillAmount = 0f;
+
+        Debug.Log("Empezado");
+
+        //Lo que pasa tras el final
 
         countdown = null;
     }
