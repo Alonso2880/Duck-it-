@@ -2094,6 +2094,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 19.4
       objectReference: {fileID: 0}
+    - target: {fileID: 885660695554878628, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 292.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 885660695554878628, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 19.12
+      objectReference: {fileID: 0}
     - target: {fileID: 1258377186753304728, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
       propertyPath: m_TagString
       value: Obstaculo
@@ -2121,6 +2129,14 @@ PrefabInstance:
     - target: {fileID: 3197793251436249554, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
       propertyPath: m_IsTrigger
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3886908824390684011, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 292.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3886908824390684011, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 19.03
       objectReference: {fileID: 0}
     - target: {fileID: 4728020799255710813, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
       propertyPath: m_Name
@@ -2234,6 +2250,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 4508798567601321099, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
     - {fileID: 6112691146863102471, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
+    - {fileID: 1411694930834093719, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6543989247423700174, guid: 2f97b160dbd6c8946a633a0676ca380c, type: 3}
       insertIndex: 1
@@ -20524,10 +20541,10 @@ MonoBehaviour:
   mapaInicial: {fileID: 140903393}
   mapA: {fileID: 2630525317243746559, guid: 0c84d4a68a304d24f932bfe8896e50e5, type: 3}
   mapB: {fileID: 2630525317243746559, guid: 0c84d4a68a304d24f932bfe8896e50e5, type: 3}
-  mapaFase2: {fileID: 8372761318568074985, guid: 822e3e5243ab3944684cbfca2843ccf4, type: 3}
-  mapaFase3: {fileID: 4813524197058901958, guid: 9d2926dec36d1964db2fe478997ceaff, type: 3}
+  mapaFase2: {fileID: 9101175547194121680, guid: 33aca894d8e68a049a16a47bb77f890a, type: 3}
+  mapaFase3: {fileID: 5928586262974430058, guid: 2a5403e7bb372ff42a46052c79f1cd2d, type: 3}
   dist: {fileID: 1712035291}
-  DistanciaFase2: 300
+  DistanciaFase2: 20
   DistnaciaFase3: 700
   segmentLength: 317.93
   objetosIniciales: []
