@@ -37,6 +37,7 @@ public class CanvasMuerte : MonoBehaviour
     [Header("Temporizador anuncio")]
     public Image circuloCountdown;
     public Image circuloCountdown2;
+    public GameObject botonPlay;
 
     [Header("CountDown")]
     public GameObject uno;
@@ -178,6 +179,10 @@ public class CanvasMuerte : MonoBehaviour
         CanvasMuerteRecord.SetActive(false);
         canvasMuerteNormal.SetActive(false);
 
+        botonPlay.SetActive(false);
+
+        countdown = null;
+
         //Efectos pato
         Splash.SetActive(false);
         Animator animatorSplash = Splash.GetComponent<Animator>();
@@ -313,6 +318,7 @@ public class CanvasMuerte : MonoBehaviour
         Debug.Log("Empezado");
 
         //Lo que pasa tras el final
+        botonPlay.SetActive(true);
 
         countdown = null;
     }
