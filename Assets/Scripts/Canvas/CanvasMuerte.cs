@@ -123,13 +123,14 @@ public class CanvasMuerte : MonoBehaviour
 
         CanvIn.gameObject.SetActive(true);
         textoMonedas.text = dm.monedas.ToString();
-        textoDistancia.text = dm.distancia.ToString("F1") + " m";
+        
 
         if (dm.distancia > dm.recordDistancia)
         {
             dm.recordDistancia = dm.distancia;
             textoRecordDistancia.text = dm.recordDistancia.ToString("F1");
         }
+        textoDistancia.text = dm.distancia.ToString("F1") + " m";
 
         CanvasMuerteRecord.SetActive(false);
         canvasMuerteNormal.SetActive(false);
