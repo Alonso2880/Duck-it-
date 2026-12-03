@@ -297,7 +297,7 @@ public class CanvasMuerte : MonoBehaviour
 
     public IEnumerator CountdownAnuncio2()
     {
-        float duracion = 20f;
+        float duracion = 10f;
         float tiempoTranscurrido = 0f;
 
         // El círculo empieza lleno
