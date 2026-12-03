@@ -82,10 +82,12 @@ public class MapaInfinito : MonoBehaviour
         if (currentSegment == null || nextSegment == null)
             return;
 
-        float finalActual =
-            currentSegment.transform.position.x + segmentLength;
+        // Detectar el punto final del segmento actual.
+        Transform puntoFinal =
+            currentSegment.transform.Find("PuntoFinal");
 
-        if (player.position.x >= finalActual)
+        if (puntoFinal != null &&
+            player.position.x >= puntoFinal.position.x)
         {
             // Nunca destruimos el mapa inicial.
             if (currentSegment != mapaInicial)
@@ -101,12 +103,17 @@ public class MapaInfinito : MonoBehaviour
             CrearSiguienteTramo();
         }
 
-        //Comprobamos la distancia para cambiar de fase
-        if (dist.distancia >= DistanciaFase2 && dist.distancia < DistnaciaFase3)
+        // Comprobamos la distancia para cambiar de fase.
+        if (dist.distancia >= DistanciaFase2 &&
+            dist.distancia < DistnaciaFase3)
+        {
             fase = 2;
-        if (dist.distancia >= DistnaciaFase3)
-            fase = 3;
+        }
 
+        if (dist.distancia >= DistnaciaFase3)
+        {
+            fase = 3;
+        }
     }
 
     void CrearSiguienteTramo()

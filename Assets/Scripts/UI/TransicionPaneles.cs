@@ -73,6 +73,12 @@ public class TransicionPaneles : MonoBehaviour
     [Header("Audio")]
     public AudioSource audioClick;
 
+    [Header("TEXTOS INFORMATIVOS")]
+    public GameObject textoInformativo1;
+    public GameObject textoInformativo2;
+
+    [SerializeField] private float duracionTexto = 2f;
+
     // =========================================================
     // INICIALIZACIÓN
     // =========================================================
@@ -583,6 +589,56 @@ public class TransicionPaneles : MonoBehaviour
     {
         audioClick.Play();
         OcultarPopup(popupAjustes, grupoPopupAjustes);
+    }
+
+    // =========================================================
+    // TEXTOS INFORMATIVOS
+    // =========================================================
+
+    public void MostrarTexto1()
+    {
+        MostrarTextoTemporal(textoInformativo1);
+    }
+
+    public void MostrarTexto2()
+    {
+        MostrarTextoTemporal(textoInformativo2);
+    }
+
+
+    // =========================================================
+    // MOSTRAR Y DESVANECER TEXTO
+    // =========================================================
+
+    private void MostrarTextoTemporal(GameObject texto)
+    {
+        if (texto == null)
+            return;
+
+        // Cancelar animaciones anteriores.
+        LeanTween.cancel(texto);
+
+        // Activar el GameObject.
+        texto.SetActive(true);
+
+        // Obtener o añadir CanvasGroup.
+        CanvasGroup grupo = texto.GetComponent<CanvasGroup>();
+
+        if (grupo == null)
+            grupo = texto.AddComponent<CanvasGroup>();
+
+        // Comenzar completamente visible.
+        grupo.alpha = 1f;
+
+        // Desvanecer durante 2 segundos.
+        LeanTween.alphaCanvas(grupo, 0f, duracionTexto)
+            .setEase(LeanTweenType.easeInOutCubic)
+            .setIgnoreTimeScale(true)
+            .setOnComplete(() =>
+            {
+                texto.SetActive(false);
+                grupo.alpha = 1f;
+            });
     }
 }
 
