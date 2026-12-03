@@ -26,5 +26,12 @@ public class MapCountdown : MonoBehaviour
             time.Minutes,
             time.Seconds
         );
+
+     countdownText2.text = string.Format(
+    "NEW MAP IN: {0}H {1:00}' {2:00}\"",
+    (int)time.TotalHours,
+    time.Minutes,
+    time.Seconds
+);
     }
 }
