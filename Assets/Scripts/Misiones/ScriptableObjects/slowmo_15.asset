@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: slowmo_15
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: slowmo_15
-  description: Survive for 15 seconds under the effects of the Slowmo power-up
+  description: 'Survive for 15s while using Slow-mo '
   missionType: 9
   targetValue: 15
   rewardCoins: 2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: jumps_max_10
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: jumps_max_10
-  description: Jump 10 maximum-height jumps in a single game
+  description: Jump 10 maximum-height jumps in one game
   missionType: 7
   targetValue: 10
   rewardCoins: 3

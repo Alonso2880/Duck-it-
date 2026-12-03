@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: jumps_medium_15
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: jumps_medium_15
-  description: 'Jump 15 medium-height jumps in a single game
+  description: 'Jump 15 medium-height jumps in one game
 
 '
   missionType: 6

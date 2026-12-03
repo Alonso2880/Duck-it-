@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: distance_no_boosters
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: distance_no_boosters
-  description: Travel 100 meters without collecting power-ups
+  description: Travel 100m without power-ups
   missionType: 12
   targetValue: 100
   rewardCoins: 2

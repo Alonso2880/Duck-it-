@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: jumps_all_types
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionID: jumps_all_types
-  description: Perform at least one jump of each type in a single match
+  description: Perform a jump of every type
   missionType: 8
   targetValue: 3
   rewardCoins: 1
