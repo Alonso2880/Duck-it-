@@ -257,6 +257,7 @@ public class CanvasMuerte : MonoBehaviour
 
         canvasMuerteAnuncioPrimero.SetActive(false);
         canvasMuerteAnuncioSegundo.SetActive(true);
+        countdown = StartCoroutine(CountdownAnuncio2());
     }
 
     public void IniciarCountdown()
@@ -300,20 +301,20 @@ public class CanvasMuerte : MonoBehaviour
         float tiempoTranscurrido = 0f;
 
         // El círculo empieza lleno
-        circuloCountdown.fillAmount = 1f;
+        circuloCountdown2.fillAmount = 1f;
 
         while (tiempoTranscurrido < duracion)
         {
             tiempoTranscurrido += Time.unscaledDeltaTime;
 
             // Reducimos progresivamente el círculo
-            circuloCountdown.fillAmount =
+            circuloCountdown2.fillAmount =
                 1f - (tiempoTranscurrido / duracion);
 
             yield return null;
         }
 
-        circuloCountdown.fillAmount = 0f;
+        circuloCountdown2.fillAmount = 0f;
 
         Debug.Log("Empezado");
 
