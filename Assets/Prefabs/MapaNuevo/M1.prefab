@@ -16846,7 +16846,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17368,7 +17368,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17668,7 +17668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17894,7 +17894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7231046155193087350, guid: d25a0e14f4d8a9048a1407ce86301adc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -20340,7 +20340,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1543834923742278711, guid: ffb0a3c1a2aeac445adae444e78f847b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.9
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 1543834923742278711, guid: ffb0a3c1a2aeac445adae444e78f847b, type: 3}
       propertyPath: m_LocalPosition.z
