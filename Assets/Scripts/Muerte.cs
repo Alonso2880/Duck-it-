@@ -44,23 +44,33 @@ public class Muerte : MonoBehaviour
         float probabilidad = Random.value;
 
         DM.ActualizarMonedas();
-        enviar.SubmitScore(DM.distancia);
+
+        // Comprobar y actualizar récord
+        bool nuevoRecord = HaHechoRecord();
+
+        if (nuevoRecord)
+        {
+            DM.recordDistancia = DM.distancia;
+        }
+
+        // Actualizar los textos de distancia
+        textoDistanciaConseguida.text = DM.distancia.ToString("F1");
+        textoDistanciaRecord.text = DM.recordDistancia.ToString("F1");
+        textoDistanciaRecordNormal.text = DM.recordDistancia.ToString("F1");
+
+        enviar.SubmitScore(DM.recordDistancia);
         rankingUI.UpdateRanking();
 
-        if (HaHechoRecord())
+        if (nuevoRecord)
         {
-            textoDistanciaRecord.text = DM.distancia.ToString();
             CanvasMuerteRecord.SetActive(true);
-
         }
         else
         {
-            textoDistanciaConseguida.text = DM.distancia.ToString();
-            textoDistanciaRecordNormal.text = DM.recordDistancia.ToString();
             canvasMuerteNormal.SetActive(true);
         }
 
-        if(probabilidad <= 0.25f)
+        if (probabilidad <= 0.25f)
         {
             canvasMuerteAnuncio.SetActive(true);
             can.IniciarCountdown();
@@ -70,6 +80,8 @@ public class Muerte : MonoBehaviour
             canvasMuerte.SetActive(true);
         }
 
+        // Actualizar los textos del canvas principal
+        can.ActualizarRecord();
     }
 
     public bool HaHechoRecord()

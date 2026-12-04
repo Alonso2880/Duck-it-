@@ -14,8 +14,10 @@ public class ControladorPato : MonoBehaviour
 
     [Header("Boost de velocidad inicial")]
     public float duracionBoostLento = 3f;
+    public float duracionBoostLento2 = 7f;
     private bool boostLentoActivo = false;
     private Coroutine rutinaBoostLento;
+    private Coroutine rutinaBoostLentoRevivir;
 
     [Header("Salto")]
     public float FuerzaSalto = 5f;
@@ -155,11 +157,31 @@ public class ControladorPato : MonoBehaviour
         rutinaBoostLento = StartCoroutine(BoostLento());
     }
 
+    public void ActivarBoostLentoRevivir()
+    {
+        if (rutinaBoostLento != null)
+        {
+            StopCoroutine(rutinaBoostLentoRevivir);
+        }
+
+        rutinaBoostLentoRevivir = StartCoroutine(BoostLentoRev());
+    }
+
     private IEnumerator BoostLento()
     {
         boostLentoActivo = true;
 
         yield return new WaitForSeconds(duracionBoostLento);
+
+        boostLentoActivo = false;
+        rutinaBoostLento = null;
+    }
+
+    private IEnumerator BoostLentoRev()
+    {
+        boostLentoActivo = true;
+
+        yield return new WaitForSeconds(duracionBoostLento2);
 
         boostLentoActivo = false;
         rutinaBoostLento = null;

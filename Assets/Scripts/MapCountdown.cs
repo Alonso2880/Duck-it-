@@ -21,14 +21,14 @@ public class MapCountdown : MonoBehaviour
         TimeSpan time = TimeSpan.FromSeconds(remainingTime);
 
         countdownText.text = string.Format(
-            "NEW MAP IN: {0}H {1:00}' {2:00}\"",
+            "NEW MAP IN: {0}H {1:00}'",
             (int)time.TotalHours,
             time.Minutes,
             time.Seconds
         );
 
      countdownText2.text = string.Format(
-    "NEW MAP IN: {0}H {1:00}' {2:00}\"",
+    "NEW MAP IN: {0}H {1:00}'",
     (int)time.TotalHours,
     time.Minutes,
     time.Seconds

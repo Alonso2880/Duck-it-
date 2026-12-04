@@ -123,14 +123,16 @@ public class CanvasMuerte : MonoBehaviour
 
         CanvIn.gameObject.SetActive(true);
         textoMonedas.text = dm.monedas.ToString();
-        
+
 
         if (dm.distancia > dm.recordDistancia)
         {
             dm.recordDistancia = dm.distancia;
-            textoRecordDistancia.text = dm.recordDistancia.ToString("F1");
         }
-        textoDistancia.text = dm.distancia.ToString("F1") + " m";
+
+        // Mostrar siempre el récord
+        textoRecordDistancia.text = dm.recordDistancia.ToString("F1") + " m";
+        textoDistancia.text = dm.recordDistancia.ToString("F1") + " m";
 
         CanvasMuerteRecord.SetActive(false);
         canvasMuerteNormal.SetActive(false);
@@ -171,6 +173,7 @@ public class CanvasMuerte : MonoBehaviour
         //Reseteos de la distancia y de los saltos
         cont.saltoActual = 0;
         control.entradaBloqueada = true;
+        cont.ActivarBoostLentoRevivir();
 
         //Ocultar canvas muerte
         CanvMuerte.gameObject.SetActive(false);
@@ -323,5 +326,13 @@ public class CanvasMuerte : MonoBehaviour
         botonPlay.SetActive(true);
 
         countdown = null;
+    }
+
+    public void ActualizarRecord()
+    {
+        DistanciaMonedas dm = DM.GetComponent<DistanciaMonedas>();
+
+        textoRecordDistancia.text = dm.recordDistancia.ToString("F1") + " m";
+        textoDistancia.text = dm.recordDistancia.ToString("F1") + " m";
     }
 }
